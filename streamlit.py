@@ -7,22 +7,23 @@ st.title("Discover How Simple Hygiene Practices Saved Hundreds of Lives")
 st.text("Around the 1840s, Dr. Semmelweis discovered that proper hygiene from handwashing could cut maternal deaths by 90%. The chart below displays his findings from the data that he had collected from 1841 to 1849.")
 
 # Load CSV
-df = pd.read_csv(r"C:\Users\chris\Downloads\yearly_deaths_by_clinic-1.csv")
+url = "https://raw.githubusercontent.com/yunusbagriacik/Analysis-of-the-discovery-of-Handwashing-dataset/main/yearly_deaths_by_clinic.csv"
+df = pd.read_csv(url)
 
 # Ensure Year is numeric
-df['Year'] = pd.to_numeric(df['Year'], errors='coerce')
+df['year'] = pd.to_numeric(df['year'], errors='coerce')
 
 # Calculate mortality rate (as a percentage)
 # Replace 'Births' with the correct column if different
-df['Mortality_Rate'] = (df['Deaths'] / df['Birth']) * 100
+df['Mortality_Rate'] = (df['deaths'] / df['births']) * 100
 
 
 # Create line chart
 chart = alt.Chart(df).mark_line(point=True).encode(
-    x=alt.X("Year:O", title="Year"),   # :O for categorical years
+    x=alt.X("year:O", title="Year"),   # :O for categorical years
     y=alt.Y("Mortality_Rate:Q", title="Mortality Rate (%)"),
-    color=alt.Color("Clinic:N", title="Clinic"),
-    tooltip=["Year", "Clinic", "Mortality_Rate"]
+    color=alt.Color("clinic:N", title="Clinic"),
+    tooltip=["year", "clinic", "Mortality_Rate"]
 ).properties(
     width=700,
     height=400,
